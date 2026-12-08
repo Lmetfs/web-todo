@@ -42,7 +42,9 @@ export function useTodos(initial: Todo[] = []): UseTodosResult {
   }, [todos, filter]);
 
   const total = todos.length;
-  const remaining = useMemo(() => todos.filter(todo => !todo.completed).length, [todos]);
+  // remaining 只是一次 filter + length 的廉价计算，按课上要求「简单计算不必缓存」：
+  // 缓存本身要建数组、比依赖，成本可能比重算还高。只有 visible 那份过滤结果才值得 useMemo。
+  const remaining = todos.filter(todo => !todo.completed).length;
 
   return {
     todos, visible, filter, setFilter, add, toggle, remove, clear,
